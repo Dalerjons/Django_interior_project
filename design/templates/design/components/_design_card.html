@@ -1,0 +1,22 @@
+<a href="{{ cinema.get_absolute_url }}" class="card">
+
+    {% if cinema.photo %}
+    <img height="300" src="{{ cinema.photo.url }}" alt="" class="card-img-top">
+    {% else %}
+    <img height="300px"
+         src="https://sun9-74.userapi.com/impg/AOL7ECuxgUxF9NR6TRgz6sf1RLfJMLUsYtlLiA/iSK0sCik8tw.jpg?size=604x340&quality=96&sign=c865f67d4ea5b96b693eb495d673f3d9&type=album"
+         class="card-img-top" alt="...">
+    {% endif %}
+
+    <div class="card-body" style="height: 200px">
+        <h5 class="card-title">{{ cinema.title }}</h5>
+        <p class="card-text">{{ cinema.context|truncatechars:250 }}</p>
+    </div>
+
+    <div class="d-flex justify-content-between p-2">
+        <span>{{ cinema.views }}</span>
+        <span>{{ cinema.created_at }}</span>
+    </div>
+
+</a>
+

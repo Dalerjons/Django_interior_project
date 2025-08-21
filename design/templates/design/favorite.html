@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+{% block main %}
+
+<h3 class="text-center m-4">My Favorites</h3>
+<hr>
+
+{% for  cinema in cinemas %}
+<div class="d-flex justify-content-around mt-4">
+<div class="container">
+    <div class="col-12">
+
+        <div class="card">
+
+            <div class="card-header  d-flex justify-content-between">
+                <h4>{{ cinema.title }}</h4>
+
+
+                <div class="card-body">
+
+                    {% if cinema.video %}
+                    <iframe width="100%" height="500" src="{{ cinema.video }}"
+                            title="Inside A Japanese Minimalist 1,216 Sqft HDB Home" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+                    {% else %}
+
+                    <img height="500px"
+                         src="https://sun9-74.userapi.com/impg/AOL7ECuxgUxF9NR6TRgz6sf1RLfJMLUsYtlLiA/iSK0sCik8tw.jpg?size=604x340&quality=96&sign=c865f67d4ea5b96b693eb495d673f3d9&type=album"
+                         class="card-img-top" alt="...">
+                    {% endif %}
+
+                    <div class="d-flex justify-content-between p-2 align-items-center">
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <img src="https://cs6.pikabu.ru/avatars/308/v308326.jpg" alt="" height="50" width="50"
+                                 class="rounded-circle">
+                            <h4 class="mx-3">Author:
+                                <a href="{% url 'profile' cinema.author.pk %}">
+                                    {{ cinema.author }}
+                                </a>
+                            </h4>
+
+                        </div>
+
+                        <a href="" class="btn btn-primary p-2">Buy design</a>
+                    </div>
+                    <p> {{ cinema.created_at }}</p>
+
+                    <h2>{{ cinema.category }}</h2>
+                    <p>{{ cinema.context|linebreaks}}</p>
+
+                    <span>Views: {{ cinema.views }}</span>
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+</div>
+{% endfor %}
+{% endblock main %}
+
+
+
+
+
+
+

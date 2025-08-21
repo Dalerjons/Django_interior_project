@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+{% block main %}
+
+
+
+<div class="d-flex justify-content-center">
+    {% if request.user == cinema.author %}
+    <form action="" method="post">
+        {% csrf_token %}
+        <p class="text-dark">Are you really want to delete Design: {{ cinema.title }} ?</p>
+
+        <div class="d-flex justify-content-center mt-4">
+            <button type="submit" class="btn btn-danger rounded">Yes, delete</button>
+            <a href="{{ cinema.get_absolute_url }}" class="btn btn-success">Back</a>
+
+        </div>
+
+    </form>
+    {% else %}
+    <h3>Hello</h3>
+    {%endif%}
+
+
+
+</div>
+
+
+
+{% endblock main %}
+
+
+
+
+
+

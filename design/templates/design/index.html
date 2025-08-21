@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+
+{% block main %}
+
+<div class="justify-content-between">
+    {% include 'design/components/_categories.html' %}
+</div>
+
+
+<div id="carouselExampleSlidesOnly" class="carousel slide mt-4" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="img-container">
+                <img src="https://roomester.ru/wp-content/uploads/2018/04/dizajn-gostinoj-v-stile-minimalizm.jpg"
+                     class="d-block w-100 carousel-img" alt="...">
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="img-container">
+                <img src="https://tourinplanet.com/wp-content/uploads/2023/08/Types-of-Accommodation-You-Can-Book.jpg"
+                     class="d-block w-100 carousel-img" alt="...">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="d-flex justify-content-between mt-4">
+
+
+    <div class="col-12">
+
+
+        <div class="row row-cols-1 row-cols-md-2 g-4 mt-2">
+            {% for cinema in cinemas %}
+            <div class="col">
+                    {% include 'design/components/_design_card.html' %}
+
+            </div>
+            {% endfor %}
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock main %}
+
+
+

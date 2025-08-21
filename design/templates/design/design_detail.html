@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% load design_tags %}
+{% if request.user.is_authenticated %}
+{% get_favorite_cinema request.user as fav_cinemas %}
+{% endif %}
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+{% block main %}
+
+<div class="d-flex justify-content-between mt-4">
+
+    <div class="col-9">
+
+        <div class="card">
+
+            <div class="card-header d-flex justify-content-between">
+                <h3>{{ cinema.title }}</h3>
+
+
+                <div class="d-flex justify-content-between">
+                    {% if request.user == cinema.author %}
+                    <a href="{% url 'update' cinema.pk %}" class="btn  btn-warning mx-2">Edit</a>
+                    <a href="{% url 'delete' cinema.pk %}" class="btn btn-danger mx-2">Delete</a>
+                    {% endif %}
+                    <a href="{% url 'index' %}" class="btn btn-secondary mx-2">Back</a>
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                {% if cinema.video %}
+                <iframe width="100%" height="500" src="{{ cinema.video }}"
+                        title="Inside A Japanese Minimalist 1,216 Sqft HDB Home" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                {% else %}
+
+                <img height="500px"
+                     src="https://sun9-74.userapi.com/impg/AOL7ECuxgUxF9NR6TRgz6sf1RLfJMLUsYtlLiA/iSK0sCik8tw.jpg?size=604x340&quality=96&sign=c865f67d4ea5b96b693eb495d673f3d9&type=album"
+                     class="card-img-top" alt="...">
+                {% endif %}
+
+                <div class="d-flex justify-content-between p-2 align-items-center">
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <img src="https://cs6.pikabu.ru/avatars/308/v308326.jpg" alt="" height="50" width="50"
+                             class="rounded-circle">
+                        <h4 class="mx-3">Author:
+                            <a href="{% url 'profile' cinema.author.pk %}">
+                                {{ cinema.author }}
+                            </a>
+                        </h4>
+
+                    </div>
+
+                    {% if cinema in fav_cinemas and request.user.is_authenticated %}
+                    <a href="{% url 'add_favorite' cinema.pk %}">
+                        <svg  class="color" width="30" height="30" viewBox="0 0 16 16" fill="red" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 2.74805L7.28325 2.01133C5.5989 0.280067 2.51415 0.877695 1.40036 3.05284C0.876534 4.07583 0.75875 5.55246 1.71429 7.43758C2.63457 9.25313 4.54767 11.4265 8 13.7946C11.4523 11.4265 13.3654 9.25313 14.2857 7.43758C15.2413 5.55246 15.1235 4.07583 14.5996 3.05284C13.4859 0.877695 10.4011 0.280067 8.71675 2.01133L8 2.74805ZM8 15C-7.33313 4.86841 3.27876 -3.04087 7.82432 1.14308C7.88395 1.19797 7.94253 1.25493 8 1.314C8.05747 1.25494 8.11605 1.19797 8.17567 1.14309C12.7212 -3.04088 23.3331 4.8684 8 15Z"
+                                  fill="black"/>
+                        </svg>
+                    </a>
+                    {% else %}
+                    <a href="{% url 'add_favorite' cinema.pk %}">
+                        <svg width="30" height="30" viewBox="0 0 16 16" fill="dark" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 2.74805L7.28325 2.01133C5.5989 0.280067 2.51415 0.877695 1.40036 3.05284C0.876534 4.07583 0.75875 5.55246 1.71429 7.43758C2.63457 9.25313 4.54767 11.4265 8 13.7946C11.4523 11.4265 13.3654 9.25313 14.2857 7.43758C15.2413 5.55246 15.1235 4.07583 14.5996 3.05284C13.4859 0.877695 10.4011 0.280067 8.71675 2.01133L8 2.74805ZM8 15C-7.33313 4.86841 3.27876 -3.04087 7.82432 1.14308C7.88395 1.19797 7.94253 1.25493 8 1.314C8.05747 1.25494 8.11605 1.19797 8.17567 1.14309C12.7212 -3.04088 23.3331 4.8684 8 15Z"
+                                  fill="black"/>
+                        </svg>
+                    </a>
+                    {% endif %}
+
+                </div>
+                <p> {{ cinema.created_at }}</p>
+
+                <h2>{{ cinema.category }}</h2>
+                <p>{{ cinema.context|linebreaks}}</p>
+
+                <span>Views: {{ cinema.views }}</span>
+            </div>
+        </div>
+
+        <div class="card mt-4 p-3 bg-secondary border-dark text-light">
+            {% if request.user.is_authenticated %}
+            <form action="{% url 'save_comment' cinema.pk %}" method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-secondary border-dark">Save comment</button>
+            </form>
+            {% else %}
+            <p class="text-light">To save comment
+                <a href="{%url 'login'%}">Log in</a>
+                or
+                <a href="{%url 'register'%}">Sign up</a>
+
+            </p>
+            {% endif %}
+
+        </div>
+
+        {% for comment in comments %}
+        <div class="card mt-4 p-3 bg-secondary border-dark text-dark">
+            <h3>{{ comment.user.username }}</h3>
+            <p class="small">{{ comment.created_at }}</p>
+            <p>{{ comment.text }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="col-3 p-2">
+        {% for cinema in cinemas %}
+        <a href="{{ cinema.get_absolute_url }}" class="card">
+            {% if cinema.photo %}
+            <img height="200" src="{{ cinema.photo.url }}" alt="" class="card-img-top">
+            {% else %}
+            <img height="200px"
+                 src="https://sun9-74.userapi.com/impg/AOL7ECuxgUxF9NR6TRgz6sf1RLfJMLUsYtlLiA/iSK0sCik8tw.jpg?size=604x340&quality=96&sign=c865f67d4ea5b96b693eb495d673f3d9&type=album"
+                 class="card-img-top" alt="...">
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">{{ cinema.title }}</h5>
+            </div>
+
+
+        </a>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock main %}
